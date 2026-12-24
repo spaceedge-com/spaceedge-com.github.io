@@ -542,24 +542,59 @@ background-color:inherit;
   <!-- New JS-powered articles will automatically appear right here -->
   <div id="articles-feed" style="display:contents;"></div>
 <script>
-/* === ARTICLES_START (ADD NEWEST AT THE TOP) === */
+
+/* === ARTICLES_START (COPY TEMPLATE BELOW & PASTE AT TOP) === */
 const articles = [
+  /* --- COPY FROM HERE ---
   {
-    id: "holiday-vibe-crash", // Matches your RSS feed link: https://spaceedge.com
-    title: "Your New Article Headline",
+    id: "rss-anchor-id",
+    title: "Article Headline",
     subtitle: "Optional subheadline",
-    date: "Dec 25, 2026",
-    image: "", // e.g., "/images/photo.jpg" or leave ""
+    date: "Dec 2026",
+    image: "",
     summary: `
-      <p>Your intro paragraph shown above the Read More button.</p>
+      <p>Intro paragraph shown above Read More.</p>
     `,
     body: `
-      <h2>Section Heading</h2>
-      <p>The rest of your article revealed when Read More is clicked.</p>
+      <h2>Section Title</h2>
+      <p>Full article text revealed when Read More is clicked.</p>
     `
-  }
+  },
+  --- TO HERE --- */
 ];
 /* === ARTICLES_END === */
+
+/* === ARTICLES_START (ADD NEWEST AT THE TOP) === */
+  {
+    id: "holiday-vibe-crash",
+    title: "The Holiday Vibe Crash: Manufactured Momentum and Why the Energy Drops Off a Cliff",
+    subtitle: "How retail cycles engineer a temporary high before leaving crowds out in the cold.",
+    date: "Dec 24, 2026",
+    image: "",
+    summary: `
+      <p>Every major holiday follows the exact same artificial arc. For weeks leading up to the date, the collective mood surges upward—brighter faces, hurried errands, and an unmistakable shift you can almost feel in the air even before stepping outside. Then, before the holiday night is even over, that entire high crashes off a cliff.</p>
+      <p>It isn't a mystery, and it isn't magic. Once the last retail dollar is extracted and the commercial noise shuts off, the facade drops—leaving isolated individuals right back in their old routines while businesses move on to the next sales cycle.</p>
+    `,
+    body: `
+      <h2>Manufactured Momentum vs. Real Connection</h2>
+      <p>Long before modern corporations existed, seasonal gatherings were rooted in harvests, solstices, and genuine community survival. Today, that ancient human rhythm has been hijacked into a Q4 extraction funnel. Months of advertising, music, and artificial urgency push crowds to run on adrenaline and spend money they don't have just to hit a single calendar peak.</p>
+      <p>Because the excitement is driven by external marketing rather than solved problems, the moment stores close and the ads stop, the energy evaporates overnight. By the evening of the holiday itself, exhaustion sets in and normal friction resumes immediately.</p>
+
+      <h2>The "Good Vibrations" Illusion</h2>
+      <p>Self-help and Law of Attraction teachers love to talk about "raising your vibration" to manifest a new life. Yet every holiday proves the opposite: millions of people can experience a massive, synchronized wave of cheerful "good vibrations" for days—and still wake up the next morning in the exact same house, with the exact same bills and routines.</p>
+      <ul>
+        <li><strong>Emotion is internal, not architectural:</strong> Feeling upbeat for a weekend lifts your mood in the moment, but it does not rewrite leases, fix broken systems, or build real independence.</li>
+        <li><strong>Atomization feeds the market:</strong> When people are separated from real community and reduced to isolated consumers, they become far easier to sweep into seasonal hype cycles—and far easier to drop once the frenzy ends.</li>
+        <li><strong>Stepping off the rollercoaster:</strong> True peace of mind doesn't come from riding a commercial sugar high. It comes from clear eyes, steady boundaries, and building self-reliant habits that hold up on an ordinary Tuesday just as well as on a holiday.</li>
+      </ul>
+
+      <blockquote>
+        When you don't buy into the artificial buildup beforehand, you never suffer the crash when the curtain comes down.
+      </blockquote>
+    `
+  },
+/* === ARTICLES_END === */
+/* === ARTICLES_JS === */
 const feed = document.getElementById("articles-feed");
 if (feed) {
   feed.innerHTML = articles.map(post => `
@@ -577,7 +612,6 @@ if (feed) {
       <at>Zac &copy; ${post.date} spaceedge.com</at>
     </div>
   `).join("");
-
   // Auto-open & scroll if a visitor arrives via an RSS #id link
   if (location.hash) {
     const target = document.querySelector(location.hash);
