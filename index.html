@@ -496,11 +496,15 @@ background-color:inherit;
 
 
 /* === ARTICLES_START (ADD NEWEST AT THE TOP) === */
+<main id="articles-feed"></main>
+<!-- Put this right before </body> at the bottom of your index.html -->
+<script>
+/* === ARTICLES_START (ADD NEWEST AT THE TOP) === */
 const articles = [
   {
     title: "Tomorrow's New Article Title",
     date: "Dec 25, 2026",
-    image: "http://spaceedge.com", // Leave "" if no image
+    image: "", // Put "images/photo.jpg" here or leave "" if no image
     body: `
       <p>Write your first paragraph right here. No complicated structure needed.</p>
       <p>Add as many paragraphs as you want. Just paste a new block above this one tomorrow!</p>
@@ -515,6 +519,23 @@ const articles = [
     `
   }
 ];
+/* === ARTICLES_END === */
+// Automatic Renderer (Never needs to be edited)
+const feed = document.getElementById("articles-feed");
+if (feed) {
+  feed.innerHTML = articles.map(post => `
+    <article class="post-card">
+      ${post.image ? `<img src="${post.image}" alt="${post.title}" loading="lazy">` : ""}
+      <small>© ${post.date} spaceedge.com</small>
+      <h2>${post.title}</h2>
+      <div class="post-body">${post.body}</div>
+      <p><strong>Zac © spaceedge.com</strong></p>
+      <hr>
+    </article>
+  `).join("");
+}
+</script>
+</body>
 /* === ARTICLES_END === */
 
 // Automatic Renderer (Never needs to be edited)
