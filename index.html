@@ -526,11 +526,7 @@ background-color:inherit;
 
   
   <CENTER>
-  
 
-
-
-<div class="spc5"> 	<br> </div>
 
 
 <!-- Main Body Articles -->
@@ -541,30 +537,11 @@ background-color:inherit;
   
   <!-- New JS-powered articles will automatically appear right here -->
   <div id="articles-feed" style="display:contents;"></div>
+
 <script>
-
-/* === ARTICLES_START (COPY TEMPLATE BELOW & PASTE AT TOP) === */
+/* === ARTICLES_START (ADD NEWEST AT THE TOP INSIDE [ ... ]) === */
 const articles = [
-  /* --- COPY FROM HERE ---
-  {
-    id: "rss-anchor-id",
-    title: "Article Headline",
-    subtitle: "Optional subheadline",
-    date: "Dec 2026",
-    image: "",
-    summary: `
-      <p>Intro paragraph shown above Read More.</p>
-    `,
-    body: `
-      <h2>Section Title</h2>
-      <p>Full article text revealed when Read More is clicked.</p>
-    `
-  },
-  --- TO HERE --- */
-];
-/* === ARTICLES_END === */
 
-/* === ARTICLES_START (ADD NEWEST AT THE TOP) === */
   {
     id: "holiday-vibe-crash",
     title: "The Holiday Vibe Crash: Manufactured Momentum and Why the Energy Drops Off a Cliff",
@@ -593,6 +570,25 @@ const articles = [
       </blockquote>
     `
   },
+
+  /* --- COPY TEMPLATE BELOW & PASTE ABOVE FOR NEXT ARTICLE ---
+  {
+    id: "rss-anchor-id",
+    title: "Article Headline",
+    subtitle: "Optional subheadline",
+    date: "Dec 2026",
+    image: "",
+    summary: `
+      <p>Intro paragraph shown above Read More.</p>
+    `,
+    body: `
+      <h2>Section Title</h2>
+      <p>Full article text revealed when Read More is clicked.</p>
+    `
+  },
+  --- END TEMPLATE --- */
+
+];
 /* === ARTICLES_END === */
 /* === ARTICLES_JS === */
 const feed = document.getElementById("articles-feed");
@@ -612,7 +608,7 @@ if (feed) {
       <at>Zac &copy; ${post.date} spaceedge.com</at>
     </div>
   `).join("");
-  // Auto-open & scroll if a visitor arrives via an RSS #id link
+
   if (location.hash) {
     const target = document.querySelector(location.hash);
     if (target) {
