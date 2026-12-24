@@ -488,12 +488,48 @@ background-color:inherit;
 <a href="https://spaceedge.com"><div id="logo" class="logo" style="text-align: center;">SpaceEdge</div></a>
 </div>
 <div class="intro" style="width:60%; ">
-<p>Freedom Space Search Independent Rational Reason Truth Higher Conscience!
-</p>
+<p>Freedom Space Search Independent Rational Reason Truth Higher Conscience!</p>
 </div>
 </header>
  			
-<!--  <embed type="text/html" src="/navi.htm" style=":0;"> <a href="/" target="_blank">new</a> --> 
+<!-- <embed type="text/html" src="/navi.htm"> <a href="/" target="_blank">new</a> --> 
+
+
+/* === ARTICLES_START (ADD NEWEST AT THE TOP) === */
+const articles = [
+  {
+    title: "Tomorrow's New Article Title",
+    date: "Dec 25, 2026",
+    image: "http://spaceedge.com", // Leave "" if no image
+    body: `
+      <p>Write your first paragraph right here. No complicated structure needed.</p>
+      <p>Add as many paragraphs as you want. Just paste a new block above this one tomorrow!</p>
+    `
+  },
+  {
+    title: "Today's Article Title",
+    date: "Dec 24, 2026",
+    image: "",
+    body: `
+      <p>Your existing article text goes here.</p>
+    `
+  }
+];
+/* === ARTICLES_END === */
+
+// Automatic Renderer (Never needs to be edited)
+const feed = document.getElementById("articles-feed");
+feed.innerHTML = articles.map(post => `
+  <article class="post-card">
+    ${post.image ? `<img src="${post.image}" alt="${post.title}" loading="lazy">` : ""}
+    <small>© ${post.date} spaceedge.com</small>
+    <h2>${post.title}</h2>
+    <div class="post-body">${post.body}</div>
+    <p><strong>Zac © spaceedge.com</strong></p>
+    <hr>
+  </article>
+`).join("");
+
 
 <main>	
 <!-- <main> -->
