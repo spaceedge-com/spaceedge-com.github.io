@@ -533,17 +533,65 @@ background-color:inherit;
 <div class="spc5"> 	<br> </div>
 
 
-<!-- Main Body  Articles -->
+<!-- Main Body Articles -->
 
-<!-- start articles grid  -->
+<!-- ** Start Articles Grid ** -->
 <div class="grid-container">
   
   
   <!-- New JS-powered articles will automatically appear right here -->
   <div id="articles-feed" style="display:contents;"></div>
+<script>
+/* === ARTICLES_START (ADD NEWEST AT THE TOP) === */
+const articles = [
+  {
+    id: "holiday-vibe-crash", // Matches your RSS feed link: https://spaceedge.com
+    title: "Your New Article Headline",
+    subtitle: "Optional subheadline",
+    date: "Dec 25, 2026",
+    image: "", // e.g., "/images/photo.jpg" or leave ""
+    summary: `
+      <p>Your intro paragraph shown above the Read More button.</p>
+    `,
+    body: `
+      <h2>Section Heading</h2>
+      <p>The rest of your article revealed when Read More is clicked.</p>
+    `
+  }
+];
+/* === ARTICLES_END === */
+const feed = document.getElementById("articles-feed");
+if (feed) {
+  feed.innerHTML = articles.map(post => `
+    <div class="grid-item" id="${post.id}">
+      ${post.image ? `<img src="${post.image}" alt="${post.title}" loading="lazy">` : ""}
+      <h1>${post.title}</h1>
+      ${post.subtitle ? `<h3>${post.subtitle}</h3>` : ""}
+      ${post.summary}
+      ${post.body ? `
+        <button class="read-more"></button>
+        <div class="additional-content">
+          ${post.body}
+        </div>
+      ` : ""}
+      <at>Zac &copy; ${post.date} spaceedge.com</at>
+    </div>
+  `).join("");
+
+  // Auto-open & scroll if a visitor arrives via an RSS #id link
+  if (location.hash) {
+    const target = document.querySelector(location.hash);
+    if (target) {
+      const hidden = target.querySelector(".additional-content");
+      if (hidden) hidden.style.display = "block";
+      target.scrollIntoView({ behavior: "smooth" });
+    }
+  }
+}
+</script>
 
 
-  <!-- Your existing article stays untouched below -->
+  <!-- old existing article unmodded below -->
   
 <div class="grid-item" id="reveal">
   <h1>This Site Reveals What’s Still Possible. </h1>
