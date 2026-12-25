@@ -95,7 +95,8 @@ button:hover {
 
 /* Typography base */
 :root {
-  font-size: 90%;
+  /* Has Global Effect on Font Sizes */
+  font-size: 88.7%;
 }
 body {
   font-size: 1.0rem;
