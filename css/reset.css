@@ -95,13 +95,13 @@ button:hover {
 
 /* Typography base */
 :root {
-  font-size: 90%;
+  font-size: 100%;
 }
 body {
-  font-size: 1.10rem;
+  font-size: 1.0rem;
 }
 p {
-  font-size: 1.2rem;
+  font-size: 1.10rem;
 }
 h1 { font-size: 5.4vw; font-family: Arial, sans-serif; }
 h2 { font-size: 4.4vw; }
