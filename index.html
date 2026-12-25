@@ -344,9 +344,15 @@ main {
 }
 /* end Light/Dark theme */
 
-body { /* --page-bg-color */
-/* background-color: var(--page-bg-color); */
-background-image: var(--page-gradient); /*  WORKS */
+
+html {
+  min-height: 100vh;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body { /* background-color: var(--page-bg-color); */
+background-image: var(--page-gradient); /* WORKS */
 color: var(--page-fg-color); !important;
 }
 h1 { color: var(--h1-fg-color);}
@@ -359,6 +365,7 @@ body {  max-width:1024px; }
 blockquote { max-width:650px; } 
 }	
 /* == Responsive Sml dis 600px/less == */
+/* mobile css */
 @media screen and (max-width: 600px) {
 header .logo { font-size: 8.0vw;  } 
 .intro p { font-size:0.90em;  } 
@@ -369,19 +376,23 @@ img {/*clearfix-float*/ font-size:.6em;
 height:auto; object-fit:cover; line-height:0; display:inline-block; float:left; flex:99.99%; flex-wrap:wrap; flex-basis:0; 
 vertical-align:top; align-self:center; margin:1px; padding:1px; }
 figcaption { font-size:10px; width:50%; display:block; flex: 1 1 auto; text-align:left; }
-/* mobile css */
-h1 { font-size:1.30rem;}
-h2 { font-size:1.20rem; }
+
+  body, .grid-container, .grid-item {
+    font-size: 1rem;
+    padding: 5px;
+  }
+  h1, .grid-item h1 { font-size: 1.35rem; }
+  h2 { font-size: 1.20rem; }
+  p, .grid-item p { font-size: 1.05rem;
+     font-style:italic; }
+  .intro p { font-size: 0.85rem; } /* Use rem instead of em */
+
 h3 { font-size:1.10rem; }
 h4 { font-size:1.0rem; }
 h5 { font-size:0.90rem; }
 h6 { font-size:0.80rem; }
-p { font-size:1.30rem; font-style:italic;} 
 ul { font-size: 1.0rem; }
-body, .grid-container, .grid-item { 
-  font-size:1.2rem; padding: 5px; }
-body, .grid-container, .grid-item h1 { 
-  font-size:1.30rem; }
+
 }
 	
 /* ===  === */
