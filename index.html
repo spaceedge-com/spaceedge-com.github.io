@@ -70,7 +70,7 @@ clear:left; clear:right; float:left;
 padding-left:0; margin: 1.0em 0.5em 1.0em 0.5em; 
 }
 html {
-  font-size: 16px !important; /* Overrides reset.css if it shrunk rem */
+  /* font-size: 16px !important;  Overrides reset.css if it shrunk rem */
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   min-height: 100vh;
@@ -353,12 +353,6 @@ main {
 /* end Light/Dark theme */
 
 
-html {
-  min-height: 100vh;
-  -webkit-text-size-adjust: 100%;
-  text-size-adjust: 100%;
-}
-
 body { /* background-color: var(--page-bg-color); */
 background-image: var(--page-gradient); /* WORKS */
 color: var(--page-fg-color); !important;
@@ -391,7 +385,7 @@ figcaption { font-size:10px; width:50%; display:block; flex: 1 1 auto; text-alig
   }
   h1, .grid-item h1 { font-size: 1.35rem; }
   h2 { font-size: 1.20rem; }
-  p, .grid-item p { font-size: 1.35rem;
+  p, .grid-item p { font-size: 1.0rem;
      font-style:italic; }
   .intro p { font-size: 0.85rem; } /* Use rem instead of em */
 
