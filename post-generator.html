@@ -27,7 +27,7 @@
     }
 
     header {
-      max-width: 1200px;
+      max-width: 1260px;
       margin: 0 auto 1.5rem auto;
       display: flex;
       justify-content: space-between;
@@ -40,11 +40,12 @@
     .tag { font-size: 0.8rem; color: var(--accent); background: rgba(16, 185, 129, 0.1); padding: 0.25rem 0.6rem; border-radius: 4px; border: 1px solid var(--accent); }
 
     .workspace {
-      max-width: 1200px;
+      max-width: 1260px;
       margin: 0 auto;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.5rem;
+      align-items: start;
     }
 
     .card {
@@ -87,7 +88,7 @@
 
     .hint { font-size: 0.78rem; color: var(--muted); margin-top: 0.25rem; }
 
-    .btn-row { display: flex; gap: 0.75rem; margin-top: auto; }
+    .btn-row { display: flex; gap: 0.75rem; margin-top: 0.5rem; }
 
     button {
       background: var(--accent);
@@ -105,6 +106,39 @@
     button.secondary { background: transparent; color: var(--muted); border: 1px solid var(--border); }
     button.secondary:hover { color: var(--text); border-color: var(--text); }
 
+    /* Tabs */
+    .tab-bar {
+      display: flex;
+      gap: 0.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.75rem;
+    }
+
+    .tab-btn {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid transparent;
+      padding: 0.45rem 0.9rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .tab-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text);
+    }
+
+    .tab-btn.active {
+      background: rgba(16, 185, 129, 0.15);
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
     pre {
       background: var(--input-bg);
       border: 1px solid var(--border);
@@ -115,10 +149,113 @@
       font-size: 0.85rem;
       color: #a7f3d0;
       white-space: pre-wrap;
-      min-height: 460px;
+      min-height: 500px;
     }
 
-    @media (max-width: 850px) {
+    /* Visual Preview Styling (Mirrors your .grid-item structure) */
+    .preview-stage {
+      background: #111827;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 1.5rem;
+      min-height: 500px;
+    }
+
+    .preview-grid-item {
+      background: #182234;
+      border: 1px solid #2d3b55;
+      border-radius: 8px;
+      padding: 1.5rem;
+      color: #e2e8f0;
+    }
+
+    .preview-grid-item img {
+      width: 100%;
+      max-height: 260px;
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 1rem;
+    }
+
+    .preview-grid-item h1 {
+      font-size: 1.45rem;
+      line-height: 1.3;
+      color: #ffffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .preview-grid-item h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #94a3b8;
+      margin-bottom: 1rem;
+    }
+
+    .preview-grid-item h2 {
+      font-size: 1.15rem;
+      color: #38bdf8;
+      margin: 1.35rem 0 0.6rem 0;
+    }
+
+    .preview-grid-item p {
+      margin-bottom: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.65;
+    }
+
+    .preview-grid-item ul {
+      margin: 0.75rem 0 1rem 1.4rem;
+      color: #cbd5e1;
+    }
+
+    .preview-grid-item li {
+      margin-bottom: 0.5rem;
+      line-height: 1.6;
+    }
+
+    .preview-grid-item blockquote {
+      border-left: 3px solid var(--accent);
+      background: rgba(16, 185, 129, 0.08);
+      padding: 0.85rem 1rem;
+      margin: 1.1rem 0;
+      font-style: italic;
+      color: #e2e8f0;
+      border-radius: 0 6px 6px 0;
+    }
+
+    .preview-read-more {
+      display: inline-block;
+      margin: 0.5rem 0 1rem 0;
+      background: #0f172a;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 0.45rem 0.9rem;
+      font-size: 0.85rem;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .preview-read-more:hover {
+      background: var(--accent);
+      color: #052e16;
+    }
+
+    .preview-additional {
+      border-top: 1px dashed #334155;
+      padding-top: 1rem;
+      margin-top: 0.5rem;
+    }
+
+    .preview-author {
+      display: block;
+      margin-top: 1.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid #2d3b55;
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    @media (max-width: 900px) {
       .workspace { grid-template-columns: 1fr; }
     }
   </style>
@@ -167,7 +304,7 @@
       <div>
         <label for="body">Full Body Content (Revealed on "Read More")</label>
         <textarea id="body" rows="8" placeholder="Quick shortcuts:&#10;## Heading -> <h2>Heading</h2>&#10;- Bullet item -> <ul><li>Bullet item</li></ul>&#10;> Quote -> <blockquote>Quote</blockquote>&#10;**bold** -> <strong>bold</strong>"></textarea>
-        <div class="hint">Supports plain text paragraphs, <code>## Headings</code>, <code>- Lists</code>, <code>&gt; Quotes</code>, and <code>**bold**</code>.</div>
+        <div class="hint">Supports plain text paragraphs, <code>## Headings</code>, <code>- Lists</code>, <code>&gt; Quotes</code>, and <code>**bold**</code> (or raw HTML tags).</div>
       </div>
 
       <div class="btn-row">
@@ -176,10 +313,20 @@
       </div>
     </div>
 
-    <!-- Right Column: Live Generated Code -->
+    <!-- Right Column: Tabbed Output (Code vs. Visual Preview) -->
     <div class="card">
-      <label>Generated JS Object (Paste at top of <code>const articles = [</code>)</label>
-      <pre id="output"></pre>
+      <div class="tab-bar">
+        <button class="tab-btn active" data-tab="codePane">JS Code Output</button>
+        <button class="tab-btn" data-tab="previewPane">Live Visual Preview</button>
+      </div>
+
+      <div id="codePane" class="tab-pane active">
+        <pre id="output"></pre>
+      </div>
+
+      <div id="previewPane" class="tab-pane">
+        <div class="preview-stage" id="previewContainer"></div>
+      </div>
     </div>
   </div>
 
@@ -187,8 +334,19 @@
     const fields = ["title", "subtitle", "slug", "date", "image", "summary", "body"];
     const els = Object.fromEntries(fields.map(id => [id, document.getElementById(id)]));
     const output = document.getElementById("output");
+    const previewContainer = document.getElementById("previewContainer");
     const copyBtn = document.getElementById("copyBtn");
     const clearBtn = document.getElementById("clearBtn");
+
+    // Tab switching logic
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(btn.dataset.tab).classList.add("active");
+      });
+    });
 
     // Default to today's date
     els.date.value = new Date().toLocaleDateString("en-US", {
@@ -202,86 +360,3 @@
       if (!manualSlug) {
         els.slug.value = els.title.value
           .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/(^-|-$)/g, "");
-      }
-      render();
-    });
-
-    // Convert lightweight plain-text shortcuts to clean HTML
-    function textToHtml(raw) {
-      if (!raw.trim()) return "";
-      const blocks = raw.trim().split(/\n\s*\n/);
-      return blocks.map(block => {
-        const lines = block.trim().split("\n");
-        const formatInline = str => str
-          .replace(/`/g, "\\`")
-          .replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-
-        // Heading
-        if (lines.length === 1 && lines[0].startsWith("## ")) {
-          return `      <h2>${formatInline(lines[0].slice(3))}</h2>`;
-        }
-        // Blockquote
-        if (lines.every(l => l.trim().startsWith("> "))) {
-          const text = lines.map(l => formatInline(l.trim().slice(2))).join(" ");
-          return `      <blockquote>\n        ${text}\n      </blockquote>`;
-        }
-        // Bullet list
-        if (lines.every(l => l.trim().startsWith("- "))) {
-          const items = lines.map(l => `        <li>${formatInline(l.trim().slice(2))}</li>`).join("\n");
-          return `      <ul>\n${items}\n      </ul>`;
-        }
-        // Standard paragraph
-        return `      <p>${formatInline(lines.join(" "))}</p>`;
-      }).join("\n\n");
-    }
-
-    function escapeStr(str) {
-      return str.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
-    }
-
-    function render() {
-      const id = escapeStr(els.slug.value.trim() || "new-article-id");
-      const title = escapeStr(els.title.value.trim() || "Article Headline");
-      const subtitle = escapeStr(els.subtitle.value.trim());
-      const date = escapeStr(els.date.value.trim());
-      const image = escapeStr(els.image.value.trim());
-      const summaryHtml = textToHtml(els.summary.value);
-      const bodyHtml = textToHtml(els.body.value);
-
-      output.textContent = `  {
-    id: "${id}",
-    title: "${title}",
-    subtitle: "${subtitle}",
-    date: "${date}",
-    image: "${image}",
-    summary: \`
-${summaryHtml || "      <p>Intro paragraph shown above Read More.</p>"}
-    \`,
-    body: \`
-${bodyHtml || "      <h2>Section Title</h2>\n      <p>Full article text revealed when Read More is clicked.</p>"}
-    \`
-  },`;
-    }
-
-    fields.forEach(id => els[id].addEventListener("input", render));
-
-    copyBtn.addEventListener("click", () => {
-      navigator.clipboard.writeText(output.textContent);
-      const orig = copyBtn.textContent;
-      copyBtn.textContent = "Copied to Clipboard!";
-      setTimeout(() => copyBtn.textContent = orig, 1800);
-    });
-
-    clearBtn.addEventListener("click", () => {
-      ["title", "subtitle", "slug", "image", "summary", "body"].forEach(id => els[id].value = "");
-      manualSlug = false;
-      render();
-    });
-
-    render();
-  </script>
-</body>
-</html>
-
