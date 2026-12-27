@@ -360,3 +360,116 @@
       if (!manualSlug) {
         els.slug.value = els.title.value
           .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/(^-|-$)/g, "");
+      }
+      render();
+    });
+
+    function textToHtml(raw) {
+      if (!raw.trim()) return "";
+      const blocks = raw.trim().split(/\n\s*\n/);
+      return blocks.map(block => {
+        const lines = block.trim().split("\n");
+        const formatInline = str => str.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+
+        if (lines[0].trim().startsWith("<")) {
+          return "      " + block.trim();
+        }
+        if (lines.length === 1 && lines[0].startsWith("## ")) {
+          return "      <h2>" + formatInline(lines[0].slice(3)) + "</h2>";
+        }
+        if (lines.every(l => l.trim().startsWith("> "))) {
+          const text = lines.map(l => formatInline(l.trim().slice(2))).join(" ");
+          return "      <blockquote>\n        " + text + "\n      </blockquote>";
+        }
+        if (lines.every(l => l.trim().startsWith("- "))) {
+          const items = lines.map(l => "        <li>" + formatInline(l.trim().slice(2)) + "</li>").join("\n");
+          return "      <ul>\n" + items + "\n      </ul>";
+        }
+        return "      <p>" + formatInline(lines.join(" ")) + "</p>";
+      }).join("\n\n");
+    }
+
+    function escapeStr(str) {
+      return str.replace(/\\/g, "\\\\").replace(/"/g, '\\"');
+    }
+
+    function escapeTemplate(str) {
+      return str.replace(/`/g, "\\`").replace(/\$\{/g, "\\${");
+    }
+
+    let previewExpanded = true;
+
+    function render() {
+      const rawTitle = els.title.value.trim() || "Article Headline";
+      const rawSubtitle = els.subtitle.value.trim();
+      const rawDate = els.date.value.trim();
+      const rawImage = els.image.value.trim();
+
+      const id = escapeStr(els.slug.value.trim() || "new-article-id");
+      const title = escapeStr(rawTitle);
+      const subtitle = escapeStr(rawSubtitle);
+      const date = escapeStr(rawDate);
+      const image = escapeStr(rawImage);
+
+      const summaryHtml = textToHtml(els.summary.value) || "      <p>Intro paragraph shown above Read More.</p>";
+      const bodyHtml = textToHtml(els.body.value) || "      <h2>Section Title</h2>\n      <p>Full article text revealed when Read More is clicked.</p>";
+
+      const bt = String.fromCharCode(96);
+      output.textContent =
+        "  {\n" +
+        '    id: "' + id + '",\n' +
+        '    title: "' + title + '",\n' +
+        '    subtitle: "' + subtitle + '",\n' +
+        '    date: "' + date + '",\n' +
+        '    image: "' + image + '",\n' +
+        "    summary: " + bt + "\n" +
+        escapeTemplate(summaryHtml) + "\n" +
+        "    " + bt + ",\n" +
+        "    body: " + bt + "\n" +
+        escapeTemplate(bodyHtml) + "\n" +
+        "    " + bt + "\n" +
+        "  },";
+
+      previewContainer.innerHTML =
+        '<div class="preview-grid-item" id="preview-' + id + '">' +
+          (rawImage ? '<img src="' + rawImage + '" alt="' + rawTitle + '">' : "") +
+          "<h1>" + rawTitle + "</h1>" +
+          (rawSubtitle ? "<h3>" + rawSubtitle + "</h3>" : "") +
+          summaryHtml +
+          '<button type="button" class="preview-read-more" id="togglePreviewBody">' +
+            (previewExpanded ? "Read Less ▲" : "Read More ▼") +
+          "</button>" +
+          '<div class="preview-additional" style="display: ' + (previewExpanded ? "block" : "none") + ';">' +
+            bodyHtml +
+          "</div>" +
+          '<span class="preview-author">Zac &copy; ' + rawDate + " spaceedge.com</span>" +
+        "</div>";
+
+      document.getElementById("togglePreviewBody").addEventListener("click", () => {
+        previewExpanded = !previewExpanded;
+        render();
+      });
+    }
+
+    fields.forEach(id => els[id].addEventListener("input", render));
+
+    copyBtn.addEventListener("click", () => {
+      navigator.clipboard.writeText(output.textContent);
+      const orig = copyBtn.textContent;
+      copyBtn.textContent = "Copied to Clipboard!";
+      setTimeout(() => copyBtn.textContent = orig, 1800);
+    });
+
+    clearBtn.addEventListener("click", () => {
+      ["title", "subtitle", "slug", "image", "summary", "body"].forEach(id => els[id].value = "");
+      manualSlug = false;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
+
